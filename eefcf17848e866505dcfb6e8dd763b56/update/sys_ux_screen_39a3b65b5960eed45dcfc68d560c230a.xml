@@ -4,6 +4,7 @@
         <app_config/>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
         <event_mappings>[
     {
         "eventMappingId": "cmiizoseeabaabbrwddbhhvccfddiiiiccvp",

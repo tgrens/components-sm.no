@@ -42,12 +42,6 @@
         <vendor/>
         <vendor_prefix/>
         <version>1.2.0</version>
-        <x_snc_devtools_documentation_url>https://smnow-dev.telekom.de/x_dtitg_agent_manual.do</x_snc_devtools_documentation_url>
-        <x_snc_devtools_maintainer>The Octophants / Incident Management Team</x_snc_devtools_maintainer>
-        <x_snc_devtools_maintainer_email>TheOctophants@mg.telekom.de</x_snc_devtools_maintainer_email>
-        <x_snc_devtools_repo_url>https://gitlab.devops.telekom.de/sm.now/components-sm.now</x_snc_devtools_repo_url>
-        <x_snc_devtools_showstopper>false</x_snc_devtools_showstopper>
-        <x_snc_devtools_showstopper_details/>
     </sys_app>
     <sys_translated_text action="delete_multiple" query="documentkey=eefcf17848e866505dcfb6e8dd763b56"/>
 </record_update>

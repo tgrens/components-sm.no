@@ -5,6 +5,7 @@
         <extension_point display_value="SOW - Sidebar tabs top">728ec88c43fa2110f20fff53e9b8f278</extension_point>
         <fields/>
         <icon>book-open-outline</icon>
+        <interoperable>false</interoperable>
         <name>Knowledge Search</name>
         <optional_parameters/>
         <order>0</order>
