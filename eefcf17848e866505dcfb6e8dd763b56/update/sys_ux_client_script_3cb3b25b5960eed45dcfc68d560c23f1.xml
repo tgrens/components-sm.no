@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Knowledge Search">31a3f25b5960eed45dcfc68d560c23b2</macroponent>
+        <name>Apply Template SM.now</name>
+        <preset/>
+        <required_translations>[
+    
+]</required_translations>
+        <script><![CDATA[/**
+ * Handles API calls and updates form values dynamically.
+ *
+ * @param {Object} params - The function parameters.
+ * @param {Object} params.api - API object for accessing record data.
+ * @param {Object} params.event - Event payload containing template ID.
+ * @param {Object} params.imports - Imported dependencies.
+ * @param {Object} params.helpers - Helper functions, including HTTP requests.
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    try {
+        let kbNumber = event.payload.kbNumber || "";
+        let ticketData = {
+            newRecord: api.data.record.isNew,
+            templateSysId: event.payload.templateId,
+
+        };
+
+        // Extract old field values into a flat structure
+        const fields = ["short_description", "description", "x_dtitg_itsm_smnow_opened_group"];
+        fields.forEach(field => {
+            ticketData[`old_${field}`] = api.data.record.form.fields[field].value;
+        });
+
+        /**
+         * Builds query parameters from an object.
+         *
+         * @param {Object} params - Key-value pairs to be converted into query string.
+         * @returns {string} - Encoded query string.
+         */
+        function buildQueryParams(params) {
+            return Object.keys(params)
+                .map(key => encodeURIComponent(key) + "=" + encodeURIComponent(params[key]))
+                .join("&");
+        }
+
+        // Build query string
+        const queryString = buildQueryParams(ticketData);
+
+        // Make GET request with query parameters
+        const response = await helpers.snHttp(`/api/x_dtitg_agent/template_parser_service?${queryString}`, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        let parsedResult;
+        let rawResult = response.response.result.result;
+        if (typeof rawResult === "string") {
+            parsedResult = JSON.parse(rawResult);
+        } else {
+            console.error("[ERROR] Invalid API response format:", rawResult);
+            return;
+        }
+
+        // Update form fields dynamically
+        Object.keys(parsedResult).forEach(field => {
+            let value = parsedResult[field] || "";
+            api.data.record.gformSetValue({
+                fieldName: field,
+                value: value,
+                displayValue: ''
+            });
+        });
+        api.data.record.gformSetValue({
+            fieldName: 'x_dtitg_itsm_smnow_kb_number',
+            value: kbNumber,
+            displayValue: kbNumber
+        });
+        api.data.record.addInfoMessage({
+            message: `${parsedResult.templateName}: Template Applied`
+        });
+
+    } catch (err) {
+        console.error("[ERROR] Handler Error:", err);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin_gaher</sys_created_by>
+        <sys_created_on>2025-04-02 08:50:52</sys_created_on>
+        <sys_id>3cb3b25b5960eed45dcfc68d560c23f1</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Apply Template SM.now</sys_name>
+        <sys_package display_value="Components SM.now WORK IN PROGRESS" source="x_dtitg_agent">eefcf17848e866505dcfb6e8dd763b56</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Components SM.now WORK IN PROGRESS">eefcf17848e866505dcfb6e8dd763b56</sys_scope>
+        <sys_update_name>sys_ux_client_script_3cb3b25b5960eed45dcfc68d560c23f1</sys_update_name>
+        <sys_updated_by>admin_gaher</sys_updated_by>
+        <sys_updated_on>2025-04-03 11:53:15</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

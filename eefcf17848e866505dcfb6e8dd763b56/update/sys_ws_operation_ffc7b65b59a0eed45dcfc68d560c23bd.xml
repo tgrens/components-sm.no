@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <http_method>GET</http_method>
+        <name>parseTemplate</name>
+        <operation_script><![CDATA[/**
+ * Processes REST API requests to determine incident templates.
+ * 
+ * @param {RESTAPIRequest} request - The incoming REST API request.
+ * @param {RESTAPIResponse} response - The outgoing REST API response.
+ */
+(function process(request, response) {
+    try {
+        var templateSysId = getParamValue(request.queryParams.templateSysId);
+        var newRecord = getParamValue(request.queryParams.newRecord) === "true"; // Convert to boolean
+        var oldShortDescription = getParamValue(request.queryParams.old_short_description) || "";
+        var oldDescription = getParamValue(request.queryParams.old_description) || "";
+        var oldOpenedGroup = getParamValue(request.queryParams.old_x_dtitg_itsm_smnow_opened_group) || "";
+
+        var recordData = {
+            templateSysId: templateSysId,
+            newRecord: newRecord,
+            oldValues: {
+                short_description: oldShortDescription,
+                description: oldDescription,
+                x_dtitg_itsm_smnow_opened_group: oldOpenedGroup
+            }
+        };
+
+        // Call TemplateProxy to determine incident template
+        var data = new x_dtitg_inm_smnow.TemplateProxy().determineIncidentTemplate(JSON.stringify(recordData));
+
+        if (typeof data === "string") {
+            data = JSON.parse(data);
+        }
+
+        // Retrieve template record
+        var templateGR = new GlideRecord("sys_template");
+        templateGR.get(templateSysId);
+        data.templateName = templateGR.getValue("name");
+
+        // Send response
+        response.setBody({
+            result: JSON.stringify(data)
+        });
+    } catch (err) {
+        response.setStatus(500);
+        response.setBody({
+            error: "Internal Server Error",
+            message: err.message
+        });
+    }
+
+    /**
+     * Extracts parameter value, handling array cases.
+     * 
+     * @param {any} param - The parameter to extract.
+     * @returns {string} - The extracted parameter value.
+     */
+    function getParamValue(param) {
+        return Array.isArray(param) ? param[0] : param;
+    }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_dtitg_agent/template_parser_service</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin_gaher</sys_created_by>
+        <sys_created_on>2025-04-02 09:05:26</sys_created_on>
+        <sys_id>ffc7b65b59a0eed45dcfc68d560c23bd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>parseTemplate</sys_name>
+        <sys_package display_value="Components SM.now WORK IN PROGRESS" source="x_dtitg_agent">eefcf17848e866505dcfb6e8dd763b56</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Components SM.now WORK IN PROGRESS">eefcf17848e866505dcfb6e8dd763b56</sys_scope>
+        <sys_update_name>sys_ws_operation_ffc7b65b59a0eed45dcfc68d560c23bd</sys_update_name>
+        <sys_updated_by>admin_gaher</sys_updated_by>
+        <sys_updated_on>2025-04-02 09:05:26</sys_updated_on>
+        <web_service_definition display_value="Template Parser Service">7597361b59a0eed45dcfc68d560c2387</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

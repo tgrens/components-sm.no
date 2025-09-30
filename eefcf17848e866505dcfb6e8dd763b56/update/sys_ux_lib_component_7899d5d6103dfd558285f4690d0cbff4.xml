@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_lib_component">
+    <sys_ux_lib_component action="INSERT_OR_UPDATE">
+        <default_children/>
+        <default_layout/>
+        <deprecated>false</deprecated>
+        <inner_components>cd5582042d08270f1b197ce1513137e0,f77f446ff454099b37cfae1703589a6e,3a64f550256090d9578ede76158e899c</inner_components>
+        <overrides/>
+        <required_sys_props/>
+        <required_translation_keys>[]</required_translation_keys>
+        <required_user_prefs/>
+        <source_script/>
+        <source_script_name>x-dtitg-agent-assist</source_script_name>
+        <suspend_on_view_change>false</suspend_on_view_change>
+        <sys_class_name>sys_ux_lib_component</sys_class_name>
+        <sys_created_by>admin_sschne98</sys_created_by>
+        <sys_created_on>2025-03-25 10:22:52</sys_created_on>
+        <sys_id>7899d5d6103dfd558285f4690d0cbff4</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>x-dtitg-agent-assist</sys_name>
+        <sys_package display_value="Components SM.now WORK IN PROGRESS" source="x_dtitg_agent">eefcf17848e866505dcfb6e8dd763b56</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Components SM.now WORK IN PROGRESS">eefcf17848e866505dcfb6e8dd763b56</sys_scope>
+        <sys_update_name>sys_ux_lib_component_7899d5d6103dfd558285f4690d0cbff4</sys_update_name>
+        <sys_updated_by>admin_thomas</sys_updated_by>
+        <sys_updated_on>2025-04-02 13:25:57</sys_updated_on>
+        <tag>x-dtitg-agent-assist</tag>
+    </sys_ux_lib_component>
+</record_update>

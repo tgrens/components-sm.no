@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_toolbox_component">
+    <sys_uib_toolbox_component action="INSERT_OR_UPDATE">
+        <component_config>{}</component_config>
+        <config_layout/>
+        <description>Search the knowledge articles</description>
+        <external_configuration_sources>[]</external_configuration_sources>
+        <group/>
+        <group_category/>
+        <group_icon/>
+        <icon/>
+        <image_icon display_value="sn_tile_icon/x-dtitg-agent-assist.svg">b36795a7a8ed8ab3e1191c891f97cbed</image_icon>
+        <internal_component>false</internal_component>
+        <label>Knowledge Search</label>
+        <macroponent display_value="Knowledge Search">bc902f812e2cb796b426b02ed60e1bbf</macroponent>
+        <order>0</order>
+        <required_translations/>
+        <scripted_config_policy/>
+        <sys_class_name>sys_uib_toolbox_component</sys_class_name>
+        <sys_created_by>admin_sschne98</sys_created_by>
+        <sys_created_on>2025-03-26 14:09:44</sys_created_on>
+        <sys_id>f0f696bfd1f98917b2d4ea489c4a3bad</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Knowledge Search</sys_name>
+        <sys_package display_value="Components SM.now WORK IN PROGRESS" source="x_dtitg_agent">eefcf17848e866505dcfb6e8dd763b56</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Components SM.now WORK IN PROGRESS">eefcf17848e866505dcfb6e8dd763b56</sys_scope>
+        <sys_update_name>sys_uib_toolbox_component_f0f696bfd1f98917b2d4ea489c4a3bad</sys_update_name>
+        <sys_updated_by>admin_thomas</sys_updated_by>
+        <sys_updated_on>2025-04-02 13:26:00</sys_updated_on>
+    </sys_uib_toolbox_component>
+    <sys_translated_text action="delete_multiple" query="documentkey=f0f696bfd1f98917b2d4ea489c4a3bad"/>
+</record_update>

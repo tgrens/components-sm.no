@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types>d8899a0473000010f7353c78caf6a750,c1251a89db4c1010793ddf6b5e96199c</associated_types>
+        <bundles/>
+        <category>primitives</category>
+        <component_dependencies/>
+        <composition>[
+    
+]</composition>
+        <da_relay_models/>
+        <data/>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events>e17aba74daecec11ac8a0530d0cded10,5b531acbabf7138b307fbaba61c04a0a</dispatched_events>
+        <ext_controller_dep/>
+        <extends/>
+        <extension_point/>
+        <form_factors/>
+        <handled_events/>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings/>
+        <layout>{}</layout>
+        <macroponent_dependencies/>
+        <name>Knowledge Search</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": {
+            "short_description": {
+                "displayValue": "email",
+                "value": "email",
+                "visible": true
+            }
+        },
+        "description": "Fields",
+        "fieldType": "json",
+        "label": "Fields",
+        "name": "fields",
+        "valueType": "string"
+    }
+]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component display_value="x-dtitg-agent-assist">7899d5d6103dfd558285f4690d0cbff4</root_component>
+        <root_component_config>{"fields":"@context/fields"}</root_component_config>
+        <root_component_definition>{"availableSlots":[]}</root_component_definition>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties/>
+        <style_config/>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>admin_sschne98</sys_created_by>
+        <sys_created_on>2025-03-26 14:09:44</sys_created_on>
+        <sys_id>bc902f812e2cb796b426b02ed60e1bbf</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Knowledge Search</sys_name>
+        <sys_package display_value="Components SM.now WORK IN PROGRESS" source="x_dtitg_agent">eefcf17848e866505dcfb6e8dd763b56</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Components SM.now WORK IN PROGRESS">eefcf17848e866505dcfb6e8dd763b56</sys_scope>
+        <sys_update_name>sys_ux_macroponent_bc902f812e2cb796b426b02ed60e1bbf</sys_update_name>
+        <sys_updated_by>admin_thomas</sys_updated_by>
+        <sys_updated_on>2025-04-02 13:25:59</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=bc902f812e2cb796b426b02ed60e1bbf"/>
+</record_update>
